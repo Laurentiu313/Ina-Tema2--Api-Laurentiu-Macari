@@ -1,0 +1,293 @@
+:root {
+  --bg-gradient-start: #eef2ff;
+  --bg-gradient-end: #f8fafc;
+  --card-bg: #ffffff;
+  --primary-color: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-active: #1e40af;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --row-alt-bg: #f8fafc;
+  --error-bg: #fef2f2;
+  --error-border: #fca5a5;
+  --error-accent: #ef4444;
+  --error-text: #991b1b;
+  --shadow-soft: 0 14px 35px rgba(15, 23, 42, 0.08);
+  --radius-card: 18px;
+  --radius-sm: 10px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Card principal */
+.card {
+  background-color: var(--card-bg);
+  width: 100%;
+  max-width: 460px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  padding: 36px 32px;
+  border: 1px solid rgba(226, 232, 240, 0.7);
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.card-header h1 {
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+  color: var(--text-main);
+}
+
+.card-header p {
+  font-size: 0.93rem;
+  color: var(--text-muted);
+}
+
+/* Utilitar ascundere */
+.hidden {
+  display: none !important;
+}
+
+/* Indicator de încărcare & Spinner */
+#loading-indicator,
+.loading-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 32px 16px;
+  color: var(--primary-color);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.spinner-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #dbeafe;
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Casetă roșie de eroare */
+#error-banner,
+.error-banner {
+  background-color: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-left: 4px solid var(--error-accent);
+  color: var(--error-text);
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+#error-banner::before,
+.error-banner::before {
+  content: "!";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--error-accent);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-top: 1px;
+}
+
+/* Profil utilizator */
+.user-profile {
+  margin-bottom: 26px;
+}
+
+.avatar-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.avatar {
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #e0e7ff;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.14);
+  background-color: var(--row-alt-bg);
+}
+
+/* Badge stilizat pentru gen */
+.badge-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+
+.gender-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background-color: #e2e8f0;
+  color: #334155;
+}
+
+.gender-badge.male {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.gender-badge.female {
+  background-color: #fce7f3;
+  color: #be185d;
+}
+
+/* Tabel modern cu rânduri alternate */
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  font-size: 0.94rem;
+}
+
+.user-table tr:nth-child(odd) {
+  background-color: var(--row-alt-bg);
+}
+
+.user-table tr:nth-child(even) {
+  background-color: #ffffff;
+}
+
+.user-table th,
+.user-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+}
+
+.user-table tr:last-child th,
+.user-table tr:last-child td {
+  border-bottom: none;
+}
+
+.user-table th {
+  text-align: left;
+  width: 38%;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.user-table td {
+  text-align: right;
+  width: 62%;
+  color: var(--text-main);
+  font-weight: 600;
+  word-break: break-word;
+}
+
+/* Buton de acțiune */
+.card-footer {
+  margin-top: 8px;
+}
+
+.btn {
+  width: 100%;
+  padding: 13px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--primary-color);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.24);
+}
+
+.btn:active:not(:disabled) {
+  background-color: var(--primary-active);
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  background-color: #93c5fd;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Design responsive pentru mobil */
+@media (max-width: 480px) {
+  body {
+    padding: 14px;
+  }
+
+  .card {
+    padding: 26px 20px;
+  }
+
+  .card-header h1 {
+    font-size: 1.35rem;
+  }
+
+  .avatar {
+    width: 108px;
+    height: 108px;
+  }
+
+  .user-table th,
+  .user-table td {
+    padding: 10px 8px;
+    font-size: 0.88rem;
+  }
+}

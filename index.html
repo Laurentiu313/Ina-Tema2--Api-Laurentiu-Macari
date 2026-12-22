@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Utilizator Aleator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="card">
+    <header class="card-header">
+      <h1>Profil Utilizator Aleator</h1>
+      <p>Date preluate în timp real de la Random User API.</p>
+    </header>
+
+    <!-- Indicator de încărcare -->
+    <div id="loading-indicator" class="loading-box hidden" role="status" aria-live="polite">
+      <div class="spinner-container">
+        <div class="spinner" aria-hidden="true"></div>
+      </div>
+      <p>Se încarcă datele...</p>
+    </div>
+
+    <!-- Zonă pentru erori -->
+    <div id="error-banner" class="error-banner hidden" role="alert">
+      <p><strong>Eroare:</strong> <span id="error-message">Nu s-au putut prelua datele.</span></p>
+    </div>
+
+    <!-- Conținutul profilului -->
+    <section id="user-profile" class="user-profile hidden" aria-label="Informații utilizator">
+      <div class="avatar-wrapper">
+        <img id="user-avatar" class="avatar" src="" alt="Fotografie de profil a utilizatorului" />
+      </div>
+
+      <!-- Badge/Tag pentru gen -->
+      <div class="badge-wrapper">
+        <span id="user-gender" class="gender-badge">-</span>
+      </div>
+
+      <table class="user-table">
+        <tbody>
+          <tr>
+            <th scope="row">Nume complet</th>
+            <td id="user-name">-</td>
+          </tr>
+          <tr>
+            <th scope="row">Email</th>
+            <td id="user-email">-</td>
+          </tr>
+          <tr>
+            <th scope="row">Telefon</th>
+            <td id="user-phone">-</td>
+          </tr>
+          <tr>
+            <th scope="row">Oraș</th>
+            <td id="user-city">-</td>
+          </tr>
+          <tr>
+            <th scope="row">Țară</th>
+            <td id="user-country">-</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="card-footer">
+      <button id="fetch-btn" class="btn" type="button">Generează utilizator nou</button>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
